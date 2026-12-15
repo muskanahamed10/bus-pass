@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport Pass</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 12px;
+  background: #edf0ed;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  color: #f5f8f6;
+}
+
+.wrap {
+  width: min(100%, 390px);
+}
+
+header {
+  color: #17201d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 4px 16px;
+}
+
+header h1 {
+  font-size: 27px;
+  margin: 0;
+}
+
+.icons {
+  font-size: 24px;
+  letter-spacing: 9px;
+}
+
+.pass {
+  border-radius: 18px;
+  padding: 17px;
+  background: linear-gradient(145deg, #07584d, #06473d 70%, #033a32);
+  box-shadow: 0 8px 22px #163c302c;
+}
+
+.qrbox {
+  background: #f4f4f4;
+  color: #222;
+  border-radius: 9px;
+  padding: 14px;
+  width: min(100%, 270px);
+  margin: 0 auto 19px;
+  text-align: center;
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-hidden {
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#qrcode {
+  display: none;
+  width: 190px;
+  height: 190px;
+}
+
+#qrcode img,
+#qrcode canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.reveal {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #e8e9e9;
+  color: #26312d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qr-caption {
+  font-size: 14px;
+  color: #555;
+  margin-top: 9px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 21px;
+}
+
+#photo,
+.placeholder {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  flex: 0 0 58px;
+}
+
+#photo {
+  object-fit: cover;
+  border: 2px solid #d5e6df;
+  display: none;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: #d7b92d;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.time {
+  font-size: 13px;
+  margin-top: 5px;
+  opacity: .9;
+}
+
+.field {
+  margin: 15px 0;
+}
+
+.field b {
+  display: block;
+  color: #d3e5de;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.field span {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  background: white;
+  color: #202724;
+  border-radius: 12px;
+  margin-top: 16px;
+  padding: 14px;
+}
+
+.controls label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 7px 0;
+}
+
+.controls input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c8d0cb;
+  border-radius: 7px;
+}
+
+.note,
+.disclaimer {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.note {
+  color: #7d302a;
+  margin-top: 10px;
+}
+
+.disclaimer {
+  color: #606a65;
+  text-align: center;
+  padding: 12px 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <header>
+    <h1>Transport Pass</h1>
+    <div class="icons" aria-hidden="true">＋ ♧ ⚙</div>
+  </header>
+
+  <main class="pass">
+
+    <div class="qrbox">
+
+      <div class="qr-hidden">
+
+        <div id="qrcode" aria-label="Demonstration QR code"></div>
+
+        <button
+          class="reveal"
+          id="revealButton"
+          type="button"
+          aria-expanded="false">
+
+          <span>Tap to View</span>
+
+        </button>
+
+      </div>
+
+      <div class="qr-caption" id="qrCaption">
+        Demo QR code hidden
+      </div>
+
+    </div>
+
+    <div class="profile">
+
+      <img id="photo" alt="Uploaded profile photo">
+
+      <div class="placeholder" id="placeholder">M</div>
+
+      <div>
+        <div class="name">Moinuddin</div>
+
+        <div class="time" id="currentDateTime">
+          Loading date and time…
+        </div>
+      </div>
+
+    </div>
+
+    <div class="field">
+      <b>PICK UP LOCATION</b>
+      <span>Pendurthi Hanuman Temple (6:32 AM)</span>
+    </div>
+
+    <div class="field">
+      <b>ROUTE NUMBER</b>
+      <span>3</span>
+    </div>
+
+    <div class="field">
+      <b>GITAM ID</b>
+      <span>2026090342</span>
+    </div>
+
+    <div class="field">
+      <b>BUS NUMBER</b>
+      <span>AP39WT4467</span>
+    </div>
+
+  </main>
+
+  <div class="disclaimer">
+    Demonstration design only. The QR contains sample text and cannot
+    verify identity or travel eligibility. This is not issued or
+    approved by GITAM or any transport provider.
+  </div>
+
+  <section class="controls">
+
+    <label for="photoUpload">Add your picture</label>
+
+    <input
+      id="photoUpload"
+      type="file"
+      accept="image/*">
+
+    <div class="note">
+      Choose an image from your device. It appears in this preview
+      and is not uploaded to a server.
+    </div>
+
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+
+// LIVE DATE AND TIME
+
+function refreshClock() {
+
+  const now = new Date();
+
+  document.getElementById('currentDateTime').textContent =
+    now.toLocaleString(undefined, {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+
+}
+
+refreshClock();
+
+setInterval(refreshClock, 1000);
+
+
+// PROFILE PHOTO
+
+const defaultPhoto = document.getElementById('photo');
+
+defaultPhoto.addEventListener('load', function() {
+
+  this.style.display = 'block';
+
+  document.getElementById('placeholder').style.display = 'none';
+
+});
+
+defaultPhoto.addEventListener('error', function() {
+
+  this.style.display = 'none';
+
+  document.getElementById('placeholder').style.display = 'grid';
+
+});
+
+
+// UPLOAD YOUR OWN PHOTO
+
+document.getElementById('photoUpload').addEventListener('change', function() {
+
+  const file = this.files && this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+
+    alert('Please select an image file.');
+
+    this.value = '';
+
+    return;
+
+  }
+
+  const img = document.getElementById('photo');
+
+  if (img.dataset.url) {
+    URL.revokeObjectURL(img.dataset.url);
+  }
+
+  const url = URL.createObjectURL(file);
+
+  img.dataset.url = url;
+
+  img.src = url;
+
+  img.style.display = 'block';
+
+  document.getElementById('placeholder').style.display = 'none';
+
+});
+
+
+// DEMONSTRATION QR CODE
+
+const qrTarget = document.getElementById('qrcode');
+
+let qrCreated = false;
+
+document.getElementById('revealButton').addEventListener('click', function() {
+
+  if (!qrCreated) {
+
+    if (window.QRCode) {
+
+      new QRCode(qrTarget, {
+
+        text: 'DEMO ONLY - NOT A VALID STUDENT ID OR BUS PASS',
+
+        width: 190,
+
+        height: 190,
+
+        colorDark: '#263630',
+
+        colorLight: '#f4f4f4',
+
+        correctLevel: QRCode.CorrectLevel.M
+
+      });
+
+      qrCreated = true;
+
+    } else {
+
+      document.getElementById('qrCaption').textContent =
+        'QR library unavailable; connect to the internet and reload.';
+
+      return;
+
+    }
+
+  }
+
+  qrTarget.style.display = 'block';
+
+  this.style.display = 'none';
+
+  this.setAttribute('aria-expanded', 'true');
+
+  document.getElementById('qrCaption').textContent =
+    'Demo QR code — sample only';
+
+});
+
+</script>
+
+</body>
+</html>
